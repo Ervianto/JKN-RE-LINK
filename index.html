@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JKN RE-LINK | Portal Pembinaan & Tindak Lanjut PPU-BU</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Tipografi utama dan warna latar netral modern */
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  /* Gradasi header utama bertema pelayanan publik */
+  .glass-header {
+    background: linear-gradient(135deg, #0f294a 0%, #165996 55%, #0d7a6f 100%);
+  }
+
+  /* Transisi dan gaya kartu pilihan kelas segmen mandiri */
+  .kelas-card {
+    transition: all 0.2s ease;
+  }
+
+  .kelas-card.selected {
+    border-color: #165996;
+    background-color: #eff6ff;
+    box-shadow: 0 4px 14px -2px rgba(22, 89, 150, 0.18);
+  }
+
+  .kelas-card.selected .check-dot {
+    background-color: #165996;
+    border-color: #165996;
+  }
+</style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Header Navigasi Utama -->
+  <header class="glass-header text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center text-xl font-bold shadow-inner" aria-hidden="true">
+          ↔
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">JKN RE-LINK</h1>
+            <span id="rolePill" class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20 text-white border border-white/25">
+              Portal Peserta / BU
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-sky-100 mt-0.5">Kanal Pelaporan Perubahan Pekerja &amp; Tindak Lanjut Pembinaan PPU-BU</p>
+        </div>
+      </div>
+
+      <!-- Tombol Perpindahan Portal Cepat -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="switchMode('gateway')" id="navGateBtn" class="text-xs font-medium px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 transition cursor-pointer">
+          Halaman Utama
+        </button>
+        <button type="button" onclick="switchMode('external')" id="navExtBtn" class="text-xs font-semibold px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 transition cursor-pointer">
+          Portal Peserta / BU
+        </button>
+        <button type="button" onclick="switchMode('internal')" id="navIntBtn" class="text-xs font-semibold px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 transition cursor-pointer">
+          Portal Petugas RO
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Banner Informasi Alur WhatsApp -->
+    <div class="mb-6 rounded-2xl bg-sky-50/90 border border-sky-200/80 px-4 py-3 text-xs sm:text-sm text-sky-950 flex items-start gap-3">
+      <span class="text-base leading-none mt-0.5" aria-hidden="true">ℹ️</span>
+      <div>
+        <span class="font-semibold">Alur Tindak Lanjut via WhatsApp:</span> Peserta atau PIC Badan Usaha cukup mengisi formulir laporan baru. Tindak lanjut dan konfirmasi penyelesaian akan dikirimkan langsung melalui WhatsApp oleh petugas RO.
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 1. GATEWAY / PEMILIH TAUTAN PORTAL                        -->
+    <!-- ========================================================= -->
+    <section id="viewGateway" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-8">
+        <div class="max-w-2xl">
+          <span class="inline-block text-xs font-semibold text-sky-700 bg-sky-50 border border-sky-200 px-3 py-1 rounded-full mb-3">
+            Akses Terpisah Sesuai Peran
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+            Tautan Portal JKN RE-LINK
+          </h2>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Gunakan tautan berikut untuk membuka atau menyalin akses Portal Peserta / Badan Usaha maupun Dashboard Petugas RO.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-7">
+          <!-- Kartu Portal Eksternal -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 flex flex-col justify-between hover:border-teal-500/60 hover:bg-white transition">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-11 h-11 rounded-2xl bg-teal-600 text-white flex items-center justify-center text-lg font-bold shadow-sm">
+                  BU
+                </span>
+                <span class="text-xs font-semibold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-full">
+                  Link Eksternal
+                </span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">Portal Peserta / PIC Badan Usaha</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Untuk mengisi laporan baru (<strong>Resign</strong> dengan pilihan kelas segmen mandiri maupun <strong>Peserta Baru</strong>). Tindak lanjut dikirimkan oleh petugas RO melalui WhatsApp.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-200/80 flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="switchMode('external')" class="flex-1 bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition cursor-pointer">
+                Buka Portal Peserta / BU →
+              </button>
+              <button type="button" onclick="copyPortalLink('external')" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition cursor-pointer">
+                Salin Link
+              </button>
+            </div>
+          </div>
+
+          <!-- Kartu Portal Internal -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 flex flex-col justify-between hover:border-sky-600/60 hover:bg-white transition">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-11 h-11 rounded-2xl bg-[#165996] text-white flex items-center justify-center text-lg font-bold shadow-sm">
+                  RO
+                </span>
+                <span class="text-xs font-semibold text-sky-800 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-full">
+                  Link Internal
+                </span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">Dashboard Petugas RO (Internal)</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Khusus petugas Relationship Officer (RO) untuk memantau laporan masuk, menyalin identitas peserta dengan 1 klik, menulis catatan RO, memperbarui status (<strong>Belum diproses</strong> / <strong>Selesai</strong>), mengirim WA, dan mengunduh CSV.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-200/80 flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="switchMode('internal')" class="flex-1 bg-[#165996] hover:bg-[#104475] text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition cursor-pointer">
+                Buka Dashboard RO →
+              </button>
+              <button type="button" onclick="copyPortalLink('internal')" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition cursor-pointer">
+                Salin Link
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kotak Tautan Akses Cepat -->
+        <div class="mt-7 rounded-2xl border border-sky-200 bg-sky-50/70 p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Tautan Akses Cepat Portal</h3>
+              <p class="text-xs text-slate-600 mt-0.5">
+                Tautan otomatis menyesuaikan alamat situs yang sedang dibuka.
+              </p>
+            </div>
+            <span class="text-[11px] font-semibold text-sky-900 bg-white border border-sky-200 px-3 py-1 rounded-full self-start sm:self-auto">
+              Penyimpanan Lokal Browser
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Link Eksternal (Peserta / BU)</div>
+                <div id="previewLinkExternal" class="text-xs font-mono text-slate-700 truncate mt-0.5">?mode=external</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="switchMode('external')" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold transition cursor-pointer">
+                  Buka
+                </button>
+                <button type="button" onclick="copyPortalLink('external')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
+                  Salin
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[#165996]">Link Internal (Petugas RO)</div>
+                <div id="previewLinkInternal" class="text-xs font-mono text-slate-700 truncate mt-0.5">?mode=internal</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="switchMode('internal')" class="px-3 py-1.5 rounded-lg bg-[#165996] hover:bg-[#104475] text-white text-xs font-semibold transition cursor-pointer">
+                  Buka
+                </button>
+                <button type="button" onclick="copyPortalLink('internal')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
+                  Salin
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2. PORTAL EKSTERNAL: PESERTA / PIC BADAN USAHA            -->
+    <!-- ========================================================= -->
+    <section id="viewExternal" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-teal-200/80 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-xs">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Portal Eksternal • Peserta / PIC Badan Usaha</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Formulir Pelaporan Baru Kepesertaan</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="copyPortalLink('external')" class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition cursor-pointer">
+            🔗 Salin Link Peserta (?mode=external)
+          </button>
+          <button type="button" onclick="switchMode('internal')" class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 transition cursor-pointer">
+            📊 Buka Dashboard RO
+          </button>
+        </div>
+      </div>
+
+      <!-- Kartu Konfirmasi Setelah Mengirim Laporan -->
+      <div id="extSubmittedCard" class="hidden rounded-3xl border border-emerald-200 bg-emerald-50/90 p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-lg font-bold shrink-0">
+              ✓
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Laporan Berhasil Dikirim</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-0.5">Terima kasih, laporan Anda telah tercatat</h3>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                Tindak lanjut akan dikirimkan oleh petugas RO melalui <strong>WhatsApp</strong> ke nomor kontak peserta yang telah diinput.
+              </p>
+            </div>
+          </div>
+          <button type="button" onclick="dismissSubmittedCard()" class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 transition cursor-pointer shrink-0">
+            + Isi Laporan Lain
+          </button>
+        </div>
+        <div id="extSubmittedDetail" class="rounded-2xl bg-white/95 border border-emerald-200/80 px-4 py-3 text-xs text-slate-700 grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
+      </div>
+
+      <!-- Panel Formulir Laporan Baru -->
+      <div id="extPanelForm" class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
+        <form id="reportForm" class="space-y-6">
+          <!-- Bagian A: Data Badan Usaha & Pelapor -->
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-teal-700 mb-3">A. Data Badan Usaha &amp; Pelapor</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label for="bu" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Nama Badan Usaha / Instansi *</label>
+                <input id="bu" required placeholder="Contoh: PT Maju Sejahtera" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+              </div>
+              <div>
+                <label for="pic" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Nama Pelapor / PIC *</label>
+                <input id="pic" required placeholder="Contoh: Andi (HRD)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+              </div>
+            </div>
+          </div>
+
+          <!-- Bagian B: Kelengkapan Identitas Peserta -->
+          <div class="rounded-2xl bg-slate-50/80 border border-slate-200/90 p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">B. Kelengkapan Data Peserta</h3>
+              <span class="text-[11px] text-slate-500">Memudahkan RO menyalin data saat menindaklanjuti</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label for="pesertaNama" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Nama Lengkap Peserta *</label>
+                <input id="pesertaNama" required placeholder="Sesuai identitas" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+              </div>
+              <div>
+                <label for="pesertaNik" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">NIK (16 Digit) *</label>
+                <input id="pesertaNik" required maxlength="16" inputmode="numeric" pattern="[0-9]{16}" title="Masukkan tepat 16 digit angka NIK" placeholder="Contoh: 3517012345670001" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+              </div>
+              <div>
+                <label for="pesertaJkn" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">No. Kartu JKN (13 Digit) *</label>
+                <input id="pesertaJkn" required maxlength="13" inputmode="numeric" pattern="[0-9]{13}" title="Masukkan tepat 13 digit nomor kartu JKN" placeholder="Contoh: 0001234567890" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+              </div>
+              <div>
+                <label for="contact" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">No. HP / WhatsApp Peserta *</label>
+                <input id="contact" required inputmode="tel" placeholder="Contoh: 0812-3456-7890" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+              </div>
+            </div>
+          </div>
+
+          <!-- Bagian C: Jenis Laporan & Tanggal -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label for="type" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Jenis Laporan *</label>
+              <select id="type" required onchange="handleJenisChange()" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+                <option value="">-- Pilih jenis laporan --</option>
+                <option value="PHK">PHK</option>
+                <option value="Peserta Baru (PPU)">Peserta Baru (PPU)</option>
+              </select>
+            </div>
+            <div>
+              <label for="date" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Tanggal Efektif / Kejadian *</label>
+              <input id="date" type="date" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+            </div>
+          </div>
+
+          <!-- Blok Khusus PHK: Kelas Segmen Mandiri (PBPU) + Perubahan Faskes (Opsional) -->
+          <div id="phkMandiriBox" class="hidden rounded-2xl bg-sky-50/70 border border-sky-200 p-5 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+              <div>
+                <h3 class="text-sm font-bold text-[#0f294a]">Detail Laporan PHK • Kelas Segmen Mandiri (PBPU) *</h3>
+                <p class="text-xs text-slate-600">Pilih kelas iuran mandiri untuk peserta PHK dan lengkapi opsi perubahan faskes bila diperlukan.</p>
+              </div>
+              <span class="text-[11px] font-semibold text-sky-800 bg-white px-2.5 py-1 rounded-full border border-sky-200 self-start">
+                Khusus Jenis PHK
+              </span>
+            </div>
+
+            <input type="hidden" id="segmenKelas" value="">
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <button type="button" onclick="selectKelas('Kelas 1: Rp 150.000', this)" class="kelas-card text-left rounded-2xl border-2 border-slate-200 bg-white p-4 cursor-pointer hover:border-sky-400">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Kelas 1</span>
+                  <span class="check-dot w-4 h-4 rounded-full border-2 border-slate-300 inline-block"></span>
+                </div>
+                <div class="text-xl font-extrabold text-slate-900">Rp 150.000</div>
+                <div class="text-xs text-slate-500 mt-1">Per orang / bulan</div>
+              </button>
+
+              <button type="button" onclick="selectKelas('Kelas 2: Rp 100.000', this)" class="kelas-card text-left rounded-2xl border-2 border-slate-200 bg-white p-4 cursor-pointer hover:border-sky-400">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Kelas 2</span>
+                  <span class="check-dot w-4 h-4 rounded-full border-2 border-slate-300 inline-block"></span>
+                </div>
+                <div class="text-xl font-extrabold text-slate-900">Rp 100.000</div>
+                <div class="text-xs text-slate-500 mt-1">Per orang / bulan</div>
+              </button>
+
+              <button type="button" onclick="selectKelas('Kelas 3: Rp 35.000', this)" class="kelas-card text-left rounded-2xl border-2 border-slate-200 bg-white p-4 cursor-pointer hover:border-sky-400">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Kelas 3</span>
+                  <span class="check-dot w-4 h-4 rounded-full border-2 border-slate-300 inline-block"></span>
+                </div>
+                <div class="text-xl font-extrabold text-slate-900">Rp 35.000</div>
+                <div class="text-xs text-slate-500 mt-1">Per orang / bulan</div>
+              </button>
+            </div>
+            <p id="kelasError" class="hidden text-xs font-semibold text-rose-600">Silakan pilih salah satu Kelas Segmen Mandiri terlebih dahulu.</p>
+
+            <!-- Opsi Perubahan Faskes untuk PHK -->
+            <div class="rounded-2xl bg-white border border-sky-200/90 p-4 space-y-3">
+              <label class="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wide text-slate-800 cursor-pointer">
+                <input type="checkbox" id="phkFaskesCheck" onchange="toggleFaskesInput('phk')" class="w-4 h-4 rounded border-slate-300 text-[#165996] focus:ring-[#165996]">
+                <span>Perubahan Faskes (Opsional)</span>
+              </label>
+              <div id="phkFaskesWrap" class="hidden">
+                <label for="phkFaskesTujuan" class="block text-xs font-semibold text-slate-600 mb-1">Nama / Kode Faskes Tingkat Pertama Tujuan (Opsional)</label>
+                <input id="phkFaskesTujuan" placeholder="Contoh: Klinik Pratama Sehat / Kode 0123B001" class="w-full px-4 py-2 rounded-xl border border-slate-300 bg-slate-50/60 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#165996]">
+              </div>
+            </div>
+          </div>
+
+          <!-- Blok Khusus Peserta Baru (PPU): Kode Badan Usaha, Besaran Gaji + Perubahan Faskes (Opsional) -->
+          <div id="ppuBaruBox" class="hidden rounded-2xl bg-teal-50/70 border border-teal-200 p-5 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+              <div>
+                <h3 class="text-sm font-bold text-teal-950">Detail Peserta Baru (PPU) *</h3>
+                <p class="text-xs text-slate-600">Lengkapi Kode Badan Usaha, besaran gaji yang dilaporkan, dan opsi perubahan faskes bila diperlukan.</p>
+              </div>
+              <span class="text-[11px] font-semibold text-teal-800 bg-white px-2.5 py-1 rounded-full border border-teal-200 self-start">
+                Khusus Peserta Baru (PPU)
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label for="kodeBadanUsaha" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">Kode Badan Usaha *</label>
+                <input id="kodeBadanUsaha" placeholder="Contoh: 00123456" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+              </div>
+              <div>
+                <label for="besaranGaji" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">Besaran Gaji yang Dilaporkan (Rp) *</label>
+                <input id="besaranGaji" type="text" inputmode="numeric" oninput="formatGajiInput(this)" placeholder="Contoh: 4.500.000" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+              </div>
+            </div>
+
+            <!-- Opsi Perubahan Faskes untuk Peserta Baru (PPU) -->
+            <div class="rounded-2xl bg-white border border-teal-200/90 p-4 space-y-3">
+              <label class="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wide text-slate-800 cursor-pointer">
+                <input type="checkbox" id="ppuFaskesCheck" onchange="toggleFaskesInput('ppu')" class="w-4 h-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500">
+                <span>Perubahan Faskes (Opsional)</span>
+              </label>
+              <div id="ppuFaskesWrap" class="hidden">
+                <label for="ppuFaskesTujuan" class="block text-xs font-semibold text-slate-600 mb-1">Nama / Kode Faskes Tingkat Pertama Tujuan (Opsional)</label>
+                <input id="ppuFaskesTujuan" placeholder="Contoh: Puskesmas Diwek / Kode 01230102" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/60 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+              </div>
+            </div>
+          </div>
+
+          <!-- Bagian D: Uraian Kendala & Catatan Tindak Lanjut WhatsApp -->
+          <div class="max-w-2xl">
+            <label for="notes" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Uraian Kendala *</label>
+            <select id="notes" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+              <option value="">-- Pilih uraian kendala --</option>
+              <option value="Pengaktifan kembali pekerja PHK">Pengaktifan kembali pekerja PHK</option>
+              <option value="Kendala Input Peserta PPU">Kendala Input Peserta PPU</option>
+            </select>
+            <p class="mt-2.5 text-xs text-slate-600 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 leading-relaxed">
+              Catatan: Setelah dikirim, tindak lanjut akan dikirimkan oleh petugas RO melalui WhatsApp.
+            </p>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-slate-100">
+            <p class="text-xs text-slate-500">Setelah dikirim, laporan akan dikirimkan oleh petugas RO melalui WhatsApp.</p>
+            <div class="flex items-center gap-2.5">
+              <button type="reset" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition cursor-pointer">
+                Reset Form
+              </button>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+                Kirim Laporan ke RO
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. PORTAL INTERNAL: DASHBOARD TINDAK LANJUT RO            -->
+    <!-- ========================================================= -->
+    <section id="viewInternal" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-sky-200/80 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-xs">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#165996]">Portal Internal • Petugas Relationship Officer (RO)</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Dashboard Monitoring &amp; Tindak Lanjut Pembinaan</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="copyPortalLink('internal')" class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 transition cursor-pointer">
+            🔗 Salin Link RO (?mode=internal)
+          </button>
+          <button type="button" onclick="exportCSV()" class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer">
+            ⬇ Unduh Rekap CSV
+          </button>
+          <button type="button" onclick="resetDemoData()" class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition cursor-pointer">
+            ↺ Reset Simulasi
+          </button>
+        </div>
+      </div>
+
+      <!-- Ringkasan Metrik -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5">
+          <div class="text-xs font-semibold text-slate-500">PHK</div>
+          <div id="mResign" class="text-3xl font-extrabold text-[#165996] mt-1.5">0</div>
+          <div class="text-[11px] text-slate-400 mt-1">Laporan jenis PHK</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5">
+          <div class="text-xs font-semibold text-slate-500">Belum Diproses</div>
+          <div id="mPending" class="text-3xl font-extrabold text-amber-600 mt-1.5">0</div>
+          <div class="text-[11px] text-slate-400 mt-1">Menunggu tindak lanjut RO</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5">
+          <div class="text-xs font-semibold text-slate-500">Resign</div>
+          <div id="mResign" class="text-3xl font-extrabold text-[#165996] mt-1.5">0</div>
+          <div class="text-[11px] text-slate-400 mt-1">Laporan jenis resign</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5">
+          <div class="text-xs font-semibold text-slate-500">Selesai</div>
+          <div id="mDone" class="text-3xl font-extrabold text-emerald-600 mt-1.5">0</div>
+          <div class="text-[11px] text-slate-400 mt-1" id="progressLabel">0% penyelesaian</div>
+        </div>
+      </div>
+
+      <!-- Tabel Tindak Lanjut RO -->
+      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Daftar Laporan Masuk &amp; Aksi Tindak Lanjut RO</h3>
+            <p class="text-xs text-slate-500">Salin identitas peserta secara instan, tulis catatan RO, kirim WA, dan klik tombol status tindak lanjut.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input id="searchInt" oninput="renderAll()" placeholder="Cari peserta / NIK / JKN / BU..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sky-600">
+            <select id="filterTypeInt" onchange="renderAll()" aria-label="Filter jenis laporan" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+              <option value="">Semua Jenis</option>
+              <option value="PHK">PHK</option>
+              <option value="Peserta Baru (PPU)">Peserta Baru (PPU)</option>
+            </select>
+            <select id="filterStatusInt" onchange="renderAll()" aria-label="Filter status tindak lanjut" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+              <option value="">Semua Status</option>
+              <option value="Belum diproses">Belum diproses</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse min-w-[980px]">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                <th class="py-3.5 px-4 font-bold">Badan Usaha / PIC</th>
+                <th class="py-3.5 px-4 font-bold">Identitas Peserta (Salin Cepat)</th>
+                <th class="py-3.5 px-4 font-bold">Jenis &amp; Kelas Mandiri</th>
+                <th class="py-3.5 px-4 font-bold">Kendala Peserta / BU</th>
+                <th class="py-3.5 px-4 font-bold">Catatan Tindak Lanjut RO</th>
+                <th class="py-3.5 px-4 font-bold">Status &amp; Aksi RO</th>
+              </tr>
+            </thead>
+            <tbody id="intRows" class="divide-y divide-slate-200 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500">
+    JKN RE-LINK • Prototipe Pembinaan &amp; Tindak Lanjut Kepesertaan PPU-BU • Data tersimpan lokal di browser ini
+  </footer>
+
+  <!-- Notifikasi Toast (pengganti alert/confirm bawaan) -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-slate-900 text-white px-4 py-3 text-xs sm:text-sm font-medium shadow-xl border border-slate-700"></div>
+
+<script>
+  const STORAGE_KEY = 'jkn_relink_prototype_v2';
+
+  // Data awal simulasi agar dashboard RO langsung dapat diuji
+  const DEFAULT_DATA = [
+    {
+      id: 101,
+      bu: 'PT Maju Sejahtera',
+      pic: 'Andi (HRD)',
+      pesertaNama: 'Budi Santoso',
+      pesertaNik: '3517011205920003',
+      pesertaJkn: '0001458923412',
+      contact: '0812-3456-7890',
+      type: 'PHK',
+      segmenKelas: 'Kelas 2: Rp 100.000',
+      kodeBu: '',
+      gajiDilaporkan: '',
+      perubahanFaskes: 'Klinik Pratama Sehat (0123B001)',
+      date: '2026-12-12',
+      notes: 'Pengaktifan kembali pekerja PHK',
+      roNote: 'Sudah dihubungi via WA, diarahkan aktivasi PBPU & perubahan faskes.',
+      status: 'Belum diproses'
+    },
+    {
+      id: 102,
+      bu: 'CV Sumber Makmur',
+      pic: 'Rina',
+      pesertaNama: 'Siti Aminah',
+      pesertaNik: '3517094808950001',
+      pesertaJkn: '0002089412765',
+      contact: '0813-9876-5432',
+      type: 'PHK',
+      segmenKelas: 'Kelas 3: Rp 35.000',
+      kodeBu: '',
+      gajiDilaporkan: '',
+      perubahanFaskes: '',
+      date: '2026-12-11',
+      notes: 'Pengaktifan kembali pekerja PHK',
+      roNote: 'Menunggu konfirmasi bukti penonaktifan dari PIC BU.',
+      status: 'Belum diproses'
+    },
+    {
+      id: 103,
+      bu: 'PT Bina Karya Nusantara',
+      pic: 'Dedi',
+      pesertaNama: 'Ahmad Fauzi',
+      pesertaNik: '3517021903980004',
+      pesertaJkn: '0001893201458',
+      contact: '0857-1122-3344',
+      type: 'Peserta Baru (PPU)',
+      segmenKelas: '',
+      kodeBu: '00881234',
+      gajiDilaporkan: 'Rp 4.500.000',
+      perubahanFaskes: 'Puskesmas Diwek (01230102)',
+      date: '2026-12-10',
+      notes: 'Kendala Input Peserta PPU',
+      roNote: 'Pendampingan input selesai, kepesertaan PPU baru sudah terdaftar.',
+      status: 'Selesai'
+    }
+  ];
+
+  let reports = loadReports();
+  let currentMode = 'external';
+
+  // Memuat data dari localStorage dengan penanganan error
+  function loadReports() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch (err) {
+      console.error('Gagal memuat data lokal:', err);
+    }
+    return JSON.parse(JSON.stringify(DEFAULT_DATA));
+  }
+
+  // Menyimpan perubahan ke localStorage dan merender ulang tampilan
+  function saveReports() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
+    } catch (err) {
+      console.error('Gagal menyimpan data lokal:', err);
+    }
+    renderAll();
+  }
+
+  // Menampilkan notifikasi toast di pojok kanan bawah
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+  }
+
+  // Escape HTML untuk mencegah XSS saat merender string ke innerHTML
+  function esc(str) {
+    return String(str ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  // Menentukan mode awal: default ke Portal Peserta / BU ('external') agar langsung siap pakai
+  function detectInitialMode() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const m = (params.get('mode') || window.location.hash.replace('#', '')).toLowerCase();
+      if (m === 'internal' || m === 'ro') return 'internal';
+      if (m === 'gateway' || m === 'pilih' || m === 'menu') return 'gateway';
+    } catch (err) {
+      console.error('Gagal membaca parameter mode:', err);
+    }
+    return 'external';
+  }
+
+  // Berpindah antar tampilan (gateway / external / internal)
+  function switchMode(mode) {
+    currentMode = mode;
+    document.getElementById('viewGateway').classList.toggle('hidden', mode !== 'gateway');
+    document.getElementById('viewExternal').classList.toggle('hidden', mode !== 'external');
+    document.getElementById('viewInternal').classList.toggle('hidden', mode !== 'internal');
+
+    const pill = document.getElementById('rolePill');
+    const navGate = document.getElementById('navGateBtn');
+    const navExt = document.getElementById('navExtBtn');
+    const navInt = document.getElementById('navIntBtn');
+
+    [navGate, navExt, navInt].forEach(btn => {
+      btn.classList.remove('bg-white', 'text-slate-900', 'font-bold');
+    });
+
+    if (mode === 'external') {
+      pill.textContent = 'Portal Peserta / BU';
+      navExt.classList.add('bg-white', 'text-slate-900', 'font-bold');
+    } else if (mode === 'internal') {
+      pill.textContent = 'Dashboard RO (Internal)';
+      navInt.classList.add('bg-white', 'text-slate-900', 'font-bold');
+    } else {
+      pill.textContent = 'Halaman Utama';
+      navGate.classList.add('bg-white', 'text-slate-900', 'font-bold');
+    }
+
+    try {
+      const url = new URL(window.location.href);
+      if (mode === 'gateway') {
+        url.searchParams.delete('mode');
+      } else {
+        url.searchParams.set('mode', mode);
+      }
+      window.history.replaceState({}, '', url.toString());
+    } catch (err) {
+      // Aman diabaikan pada lingkungan preview/sandbox
+    }
+
+    renderAll();
+  }
+
+  // Menyalin tautan portal sesuai mode (?mode=external atau ?mode=internal)
+  function copyPortalLink(targetMode) {
+    let shareUrl = '';
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('mode', targetMode);
+      url.hash = '';
+      shareUrl = url.toString();
+    } catch (err) {
+      shareUrl = `?mode=${targetMode}`;
+    }
+
+    copyText(shareUrl, `Tautan ${targetMode === 'external' ? 'Portal Peserta/BU' : 'Dashboard RO'}`);
+  }
+
+  // Memformat input gaji secara otomatis dengan pemisah ribuan titik
+  function formatGajiInput(inputEl) {
+    const digits = String(inputEl.value || '').replace(/\D/g, '');
+    if (!digits) {
+      inputEl.value = '';
+      return;
+    }
+    inputEl.value = Number(digits).toLocaleString('id-ID');
+  }
+
+  // Menampilkan atau menyembunyikan input tujuan faskes saat checkbox dicentang
+  function toggleFaskesInput(scope) {
+    if (scope === 'phk') {
+      const checked = document.getElementById('phkFaskesCheck').checked;
+      document.getElementById('phkFaskesWrap').classList.toggle('hidden', !checked);
+      if (!checked) document.getElementById('phkFaskesTujuan').value = '';
+    } else if (scope === 'ppu') {
+      const checked = document.getElementById('ppuFaskesCheck').checked;
+      document.getElementById('ppuFaskesWrap').classList.toggle('hidden', !checked);
+      if (!checked) document.getElementById('ppuFaskesTujuan').value = '';
+    }
+  }
+
+  // Mengatur visibilitas & kewajiban field sesuai pilihan Jenis Laporan (PHK / Peserta Baru (PPU))
+  function handleJenisChange() {
+    const val = document.getElementById('type').value;
+    const phkBox = document.getElementById('phkMandiriBox');
+    const ppuBox = document.getElementById('ppuBaruBox');
+    const kodeBuInput = document.getElementById('kodeBadanUsaha');
+    const gajiInput = document.getElementById('besaranGaji');
+
+    if (val === 'PHK') {
+      phkBox.classList.remove('hidden');
+      ppuBox.classList.add('hidden');
+      kodeBuInput.required = false;
+      gajiInput.required = false;
+      clearPpuFields();
+    } else if (val === 'Peserta Baru (PPU)') {
+      ppuBox.classList.remove('hidden');
+      phkBox.classList.add('hidden');
+      kodeBuInput.required = true;
+      gajiInput.required = true;
+      clearKelasSelection();
+      clearPhkFaskes();
+    } else {
+      phkBox.classList.add('hidden');
+      ppuBox.classList.add('hidden');
+      kodeBuInput.required = false;
+      gajiInput.required = false;
+      clearKelasSelection();
+      clearPhkFaskes();
+      clearPpuFields();
+    }
+  }
+
+  function selectKelas(value, btnEl) {
+    document.getElementById('segmenKelas').value = value;
+    document.getElementById('kelasError').classList.add('hidden');
+    document.querySelectorAll('.kelas-card').forEach(c => c.classList.remove('selected'));
+    if (btnEl) btnEl.classList.add('selected');
+  }
+
+  function clearKelasSelection() {
+    document.getElementById('segmenKelas').value = '';
+    document.getElementById('kelasError').classList.add('hidden');
+    document.querySelectorAll('.kelas-card').forEach(c => c.classList.remove('selected'));
+  }
+
+  function clearPhkFaskes() {
+    const chk = document.getElementById('phkFaskesCheck');
+    const inp = document.getElementById('phkFaskesTujuan');
+    if (chk) chk.checked = false;
+    if (inp) inp.value = '';
+    document.getElementById('phkFaskesWrap')?.classList.add('hidden');
+  }
+
+  function clearPpuFields() {
+    const kode = document.getElementById('kodeBadanUsaha');
+    const gaji = document.getElementById('besaranGaji');
+    const chk = document.getElementById('ppuFaskesCheck');
+    const faskes = document.getElementById('ppuFaskesTujuan');
+    if (kode) kode.value = '';
+    if (gaji) gaji.value = '';
+    if (chk) chk.checked = false;
+    if (faskes) faskes.value = '';
+    document.getElementById('ppuFaskesWrap')?.classList.add('hidden');
+  }
+
+  function dismissSubmittedCard() {
+    document.getElementById('extSubmittedCard').classList.add('hidden');
+  }
+
+  // Penanganan submit formulir laporan baru
+  document.getElementById('reportForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const jenis = document.getElementById('type').value;
+    const kelas = document.getElementById('segmenKelas').value;
+
+    if (jenis === 'PHK' && !kelas) {
+      document.getElementById('kelasError').classList.remove('hidden');
+      showToast('Pilih salah satu Kelas Segmen Mandiri (Kelas 1, 2, atau 3).');
+      return;
+    }
+
+    let kodeBu = '';
+    let gajiDilaporkan = '';
+    let perubahanFaskes = '';
+
+    if (jenis === 'PHK') {
+      if (document.getElementById('phkFaskesCheck').checked) {
+        perubahanFaskes = document.getElementById('phkFaskesTujuan').value.trim();
+      }
+    } else if (jenis === 'Peserta Baru (PPU)') {
+      kodeBu = document.getElementById('kodeBadanUsaha').value.trim();
+      const rawGaji = document.getElementById('besaranGaji').value.trim();
+      gajiDilaporkan = rawGaji ? `Rp ${rawGaji}` : '';
+      if (!kodeBu || !rawGaji) {
+        showToast('Lengkapi Kode Badan Usaha dan Besaran Gaji yang Dilaporkan.');
+        return;
+      }
+      if (document.getElementById('ppuFaskesCheck').checked) {
+        perubahanFaskes = document.getElementById('ppuFaskesTujuan').value.trim();
+      }
+    }
+
+    const newItem = {
+      id: Date.now(),
+      bu: document.getElementById('bu').value.trim(),
+      pic: document.getElementById('pic').value.trim(),
+      pesertaNama: document.getElementById('pesertaNama').value.trim(),
+      pesertaNik: document.getElementById('pesertaNik').value.trim(),
+      pesertaJkn: document.getElementById('pesertaJkn').value.trim(),
+      contact: document.getElementById('contact').value.trim(),
+      type: jenis,
+      segmenKelas: jenis === 'PHK' ? kelas : '',
+      kodeBu: kodeBu,
+      gajiDilaporkan: gajiDilaporkan,
+      perubahanFaskes: perubahanFaskes,
+      date: document.getElementById('date').value,
+      notes: document.getElementById('notes').value,
+      roNote: 'Menunggu peninjauan & pengiriman tindak lanjut via WhatsApp oleh RO.',
+      status: 'Belum diproses'
+    };
+
+    reports.unshift(newItem);
+    saveReports();
+
+    // Tampilkan kartu konfirmasi tindak lanjut WA
+    const infoTambahan = jenis === 'PHK'
+      ? `${esc(newItem.segmenKelas)}${newItem.perubahanFaskes ? ` • Faskes: ${esc(newItem.perubahanFaskes)}` : ''}`
+      : `Kode BU: ${esc(newItem.kodeBu)} • Gaji: ${esc(newItem.gajiDilaporkan)}${newItem.perubahanFaskes ? ` • Faskes: ${esc(newItem.perubahanFaskes)}` : ''}`;
+
+    const detailEl = document.getElementById('extSubmittedDetail');
+    detailEl.innerHTML = `
+      <div><span class="font-semibold text-slate-900">Peserta:</span> ${esc(newItem.pesertaNama)} (${esc(newItem.bu)})</div>
+      <div><span class="font-semibold text-slate-900">Jenis:</span> ${esc(newItem.type)} • ${infoTambahan}</div>
+      <div><span class="font-semibold text-slate-900">No. WA:</span> ${esc(newItem.contact)}</div>
+    `;
+    document.getElementById('extSubmittedCard').classList.remove('hidden');
+
+    this.reset();
+    clearKelasSelection();
+    clearPhkFaskes();
+    clearPpuFields();
+    handleJenisChange();
+    showToast('Laporan terkirim! Tindak lanjut akan dikirimkan oleh petugas RO via WhatsApp.');
+  });
+
+  document.getElementById('reportForm').addEventListener('reset', function() {
+    setTimeout(() => {
+      clearKelasSelection();
+      clearPhkFaskes();
+      clearPpuFields();
+      handleJenisChange();
+    }, 0);
+  });
+
+  function statusBadge(status) {
+    const isDone = status === 'Selesai';
+    const cls = isDone
+      ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+      : 'bg-amber-50 text-amber-800 border-amber-200';
+    return `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border ${cls}">${esc(status)}</span>`;
+  }
+
+  // Normalisasi nomor HP/WA ke format internasional wa.me (62...)
+  function normalizeWaNumber(raw) {
+    let digits = String(raw || '').replace(/\D/g, '');
+    if (!digits) return '';
+    if (digits.startsWith('0')) {
+      digits = '62' + digits.slice(1);
+    } else if (digits.startsWith('8')) {
+      digits = '62' + digits;
+    }
+    return digits;
+  }
+
+  // Membuka WhatsApp dengan pesan tindak lanjut terformat otomatis
+  function openWhatsAppFollowUp(id) {
+    const r = reports.find(item => item.id === id);
+    if (!r) return;
+
+    const waNumber = normalizeWaNumber(r.contact);
+    const lines = [
+      `Halo ${r.pesertaNama || 'Peserta'} (${r.bu}),`,
+      `Kami dari layanan pembinaan JKN RE-LINK menindaklanjuti laporan Anda:`,
+      `- Jenis Laporan: ${r.type}`,
+      r.segmenKelas ? `- Kelas Segmen Mandiri: ${r.segmenKelas}` : '',
+      r.kodeBu ? `- Kode Badan Usaha: ${r.kodeBu}` : '',
+      r.gajiDilaporkan ? `- Besaran Gaji Dilaporkan: ${r.gajiDilaporkan}` : '',
+      r.perubahanFaskes ? `- Perubahan Faskes: ${r.perubahanFaskes}` : '',
+      `- NIK: ${r.pesertaNik || '-'}`,
+      `- No. JKN: ${r.pesertaJkn || '-'}`,
+      `- Kendala: ${r.notes || '-'}`,
+      `- Status: ${r.status}`,
+      r.roNote ? `- Catatan RO: ${r.roNote}` : ''
+    ].filter(Boolean);
+
+    const encodedText = encodeURIComponent(lines.join('\n'));
+    const waUrl = waNumber
+      ? `https://wa.me/${waNumber}?text=${encodedText}`
+      : `https://wa.me/?text=${encodedText}`;
+
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    showToast('Membuka jendela WhatsApp tindak lanjut...');
+  }
+
+  // Merender metrik ringkasan dan tabel monitoring Dashboard Petugas RO
+  function renderAll() {
+    try {
+      const extUrl = new URL(window.location.href);
+      extUrl.searchParams.set('mode', 'external');
+      extUrl.hash = '';
+      const intUrl = new URL(window.location.href);
+      intUrl.searchParams.set('mode', 'internal');
+      intUrl.hash = '';
+      const pExt = document.getElementById('previewLinkExternal');
+      const pInt = document.getElementById('previewLinkInternal');
+      if (pExt) pExt.textContent = extUrl.toString();
+      if (pInt) pInt.textContent = intUrl.toString();
+    } catch (err) {}
+
+    // Ringkasan Metrik RO
+    const total = reports.length;
+    const done = reports.filter(r => r.status === 'Selesai').length;
+    const pending = total - done;
+    const phkCount = reports.filter(r => r.type === 'PHK').length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+
+    document.getElementById('mTotal').textContent = total;
+    document.getElementById('mPending').textContent = pending;
+    document.getElementById('mResign').textContent = phkCount;
+    document.getElementById('mDone').textContent = done;
+    document.getElementById('progressLabel').textContent = `${pct}% penyelesaian`;
+
+    // Filter Tabel Monitoring RO
+    const qInt = (document.getElementById('searchInt')?.value || '').toLowerCase();
+    const fType = document.getElementById('filterTypeInt')?.value || '';
+    const fStatus = document.getElementById('filterStatusInt')?.value || '';
+
+    const intFiltered = reports.filter(r =>
+      (
+        r.bu.toLowerCase().includes(qInt) ||
+        r.pic.toLowerCase().includes(qInt) ||
+        (r.pesertaNama || '').toLowerCase().includes(qInt) ||
+        (r.pesertaNik || '').includes(qInt) ||
+        (r.pesertaJkn || '').includes(qInt) ||
+        (r.contact || '').includes(qInt) ||
+        (r.kodeBu || '').toLowerCase().includes(qInt) ||
+        (r.perubahanFaskes || '').toLowerCase().includes(qInt)
+      ) &&
+      (!fType || r.type === fType) &&
+      (!fStatus || r.status === fStatus)
+    );
+
+    document.getElementById('intRows').innerHTML = intFiltered.map(r => `
+      <tr class="hover:bg-slate-50/80 align-top">
+        <td class="py-3.5 px-4">
+          <div class="font-bold text-slate-900">${esc(r.bu)}</div>
+          <div class="text-xs text-slate-500">PIC: ${esc(r.pic)}</div>
+          ${r.kodeBu ? `<div class="mt-1 inline-block text-[11px] font-mono font-semibold text-teal-800 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-md">Kode BU: ${esc(r.kodeBu)}</div>` : ''}
+          <div class="text-[11px] text-slate-400 mt-1">Tgl: ${esc(r.date)}</div>
+        </td>
+        <td class="py-3.5 px-4 min-w-[250px]">
+          <div class="font-bold text-slate-900 text-sm">${esc(r.pesertaNama || '-')}</div>
+          <div class="mt-1.5 space-y-1">
+            <div class="flex items-center justify-between gap-2 bg-slate-100/90 border border-slate-200 rounded-lg px-2.5 py-1">
+              <span class="text-[11px] font-mono text-slate-700">NIK: <b>${esc(r.pesertaNik || '-')}</b></span>
+              <button type="button" onclick="copyText('${esc(r.pesertaNik || '')}', 'NIK peserta')" class="text-[10px] font-bold text-[#165996] hover:underline cursor-pointer">Salin</button>
+            </div>
+            <div class="flex items-center justify-between gap-2 bg-sky-50/90 border border-sky-200 rounded-lg px-2.5 py-1">
+              <span class="text-[11px] font-mono text-sky-900">JKN: <b>${esc(r.pesertaJkn || '-')}</b></span>
+              <button type="button" onclick="copyText('${esc(r.pesertaJkn || '')}', 'No. Kartu JKN')" class="text-[10px] font-bold text-[#165996] hover:underline cursor-pointer">Salin</button>
+            </div>
+            <div class="flex items-center justify-between gap-2 bg-teal-50/90 border border-teal-200 rounded-lg px-2.5 py-1">
+              <span class="text-[11px] font-mono text-teal-900">WA: <b>${esc(r.contact || '-')}</b></span>
+              <button type="button" onclick="copyText('${esc(r.contact || '')}', 'No. HP/WA peserta')" class="text-[10px] font-bold text-teal-700 hover:underline cursor-pointer">Salin</button>
+            </div>
+          </div>
+          <div class="mt-1.5 flex gap-1.5">
+            <button type="button" onclick="copyPesertaSummary(${r.id})" class="flex-1 text-[11px] font-semibold py-1.5 px-2 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition cursor-pointer">
+              📋 Salin Semua Data Peserta
+            </button>
+            <button type="button" onclick="openWhatsAppFollowUp(${r.id})" class="text-[11px] font-semibold py-1.5 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer">
+              💬 Kirim WA
+            </button>
+          </div>
+        </td>
+        <td class="py-3.5 px-4 space-y-1.5 min-w-[185px]">
+          <div class="font-semibold text-slate-800">${esc(r.type)}</div>
+          ${r.segmenKelas ? `<div class="inline-block text-[11px] font-semibold text-sky-800 bg-sky-50 border border-sky-200 px-2 py-0.5 rounded-md">${esc(r.segmenKelas)}</div>` : ''}
+          ${r.gajiDilaporkan ? `<div class="text-xs text-slate-700"><span class="font-semibold">Gaji:</span> ${esc(r.gajiDilaporkan)}</div>` : ''}
+          ${r.perubahanFaskes ? `<div class="text-[11px] font-medium text-indigo-800 bg-indigo-50 border border-indigo-200 px-2 py-1 rounded-md"><span class="font-bold">Faskes:</span> ${esc(r.perubahanFaskes)}</div>` : `<div class="text-[11px] text-slate-400">Faskes: Tidak ada perubahan</div>`}
+        </td>
+        <td class="py-3.5 px-4 text-xs text-slate-600 max-w-[210px]">${esc(r.notes)}</td>
+        <td class="py-3.5 px-4">
+          <textarea rows="2" onchange="updateRoNote(${r.id}, this.value)" placeholder="Tulis catatan tindak lanjut RO..." class="w-full min-w-[190px] text-xs px-2.5 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-600">${esc(r.roNote || '')}</textarea>
+        </td>
+        <td class="py-3.5 px-4 space-y-2">
+          <div>${statusBadge(r.status)}</div>
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Pilihan status RO">
+            <button type="button" onclick="updateStatus(${r.id}, 'Belum diproses')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${r.status === 'Belum diproses' ? 'bg-amber-500 text-white border-amber-600 shadow-xs' : 'bg-amber-50/70 text-amber-800 border-amber-200 hover:bg-amber-100'}">
+              Belum diproses
+            </button>
+            <button type="button" onclick="updateStatus(${r.id}, 'Selesai')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${r.status === 'Selesai' ? 'bg-emerald-600 text-white border-emerald-700 shadow-xs' : 'bg-emerald-50/70 text-emerald-800 border-emerald-200 hover:bg-emerald-100'}">
+              Selesai
+            </button>
+          </div>
+        </td>
+      </tr>
+    `).join('') || `<tr><td colspan="6" class="py-8 text-center text-slate-400 text-sm">Tidak ada laporan yang sesuai dengan filter.</td></tr>`;
+  }
+
+  // Menyalin teks ke clipboard dengan fallback execCommand agar kompatibel dengan iframe
+  function copyText(value, label) {
+    if (!value) {
+      showToast(`Data ${label} kosong.`);
+      return;
+    }
+    const temp = document.createElement('textarea');
+    temp.value = value;
+    temp.style.position = 'fixed';
+    temp.style.opacity = '0';
+    document.body.appendChild(temp);
+    temp.select();
+    try {
+      document.execCommand('copy');
+      showToast(`${label} berhasil disalin!`);
+    } catch (err) {
+      showToast(`Gagal menyalin ${label}.`);
+    }
+    document.body.removeChild(temp);
+  }
+
+  // Menyalin seluruh data peserta secara ringkas untuk kebutuhan tindak lanjut RO
+  function copyPesertaSummary(id) {
+    const r = reports.find(item => item.id === id);
+    if (!r) return;
+    const summary = [
+      `Nama Peserta: ${r.pesertaNama || '-'}`,
+      `NIK: ${r.pesertaNik || '-'}`,
+      `No. JKN: ${r.pesertaJkn || '-'}`,
+      `No. HP/WA Peserta: ${r.contact || '-'}`,
+      `Badan Usaha: ${r.bu}`,
+      r.kodeBu ? `Kode Badan Usaha: ${r.kodeBu}` : '',
+      `Jenis Laporan: ${r.type}`,
+      r.segmenKelas ? `Kelas Segmen Mandiri: ${r.segmenKelas}` : '',
+      r.gajiDilaporkan ? `Besaran Gaji Dilaporkan: ${r.gajiDilaporkan}` : '',
+      r.perubahanFaskes ? `Perubahan Faskes: ${r.perubahanFaskes}` : '',
+      `Uraian Kendala: ${r.notes || '-'}`
+    ].filter(Boolean).join('\n');
+    copyText(summary, 'Semua data peserta');
+  }
+
+  function updateStatus(id, newStatus) {
+    reports = reports.map(r => r.id === id ? { ...r, status: newStatus } : r);
+    saveReports();
+    showToast(`Status diubah menjadi "${newStatus}".`);
+  }
+
+  function updateRoNote(id, newNote) {
+    reports = reports.map(r => r.id === id ? { ...r, roNote: newNote.trim() } : r);
+    saveReports();
+    showToast('Catatan tindak lanjut RO disimpan.');
+  }
+
+  function resetDemoData() {
+    reports = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    saveReports();
+    showToast('Data simulasi dikembalikan ke kondisi awal.');
+  }
+
+  function exportCSV() {
+    const header = [
+      'Badan Usaha',
+      'PIC',
+      'Kode Badan Usaha',
+      'Nama Peserta',
+      'NIK',
+      'No. Kartu JKN',
+      'No. HP/WA Peserta',
+      'Jenis Laporan',
+      'Kelas Segmen Mandiri',
+      'Besaran Gaji Dilaporkan',
+      'Perubahan Faskes (Opsional)',
+      'Tanggal Efektif',
+      'Status RO',
+      'Uraian Kendala',
+      'Catatan Tindak Lanjut RO'
+    ];
+    const rows = [
+      header,
+      ...reports.map(r => [
+        r.bu,
+        r.pic,
+        r.kodeBu || '-',
+        r.pesertaNama || '-',
+        r.pesertaNik || '-',
+        r.pesertaJkn || '-',
+        r.contact || '-',
+        r.type,
+        r.segmenKelas || '-',
+        r.gajiDilaporkan || '-',
+        r.perubahanFaskes || '-',
+        r.date,
+        r.status,
+        r.notes,
+        r.roNote || '-'
+      ])
+    ];
+    const csv = rows.map(row => row.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'rekap-tindak-lanjut-jkn-relink.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast('File CSV rekap tindak lanjut berhasil diunduh.');
+  }
+
+  // Inisialisasi mode portal saat halaman dimuat
+  switchMode(detectInitialMode());
+</script>
+</body>
+</html>
